@@ -1,0 +1,28 @@
+services:
+  truckgram-a0:
+    build: .
+    image: truckgram-a0:v2.6
+    container_name: truckgram-a0
+    restart: unless-stopped
+    ports:
+      - "50021:80"
+      - "9010-9019:9000-9009"
+    volumes:
+      # State A0 persistent
+      - truckgram-a0-data:/a0/usr
+      # Repo TruckGram (din locatie persistenta pe host)
+      - /srv/aihub-data/home/ai/aihub-stack/truckgram-work:/a0/usr/workdir/truckgram-work
+      # Docker socket pentru container management
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - A0_PERSISTENT_RUNTIME_ID=tg-freddy-aihub-2026
+      - DEFAULT_USER_TIMEZONE=Europe/Chisinau
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: "4"
+    shm_size: 2g
+
+volumes:
+  truckgram-a0-data:
